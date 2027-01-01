@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 function Auth() {
@@ -12,7 +12,9 @@ function Auth() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
+    const location = useLocation();
     const navigate = useNavigate();
+    const destination = location.state?.from;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -46,7 +48,12 @@ function Auth() {
 
             if (isLogin) {
                 login(data);
-                navigate('/');
+                navigate(
+                destination
+                    ? `${destination.pathname}${destination.search}${destination.hash}`
+                    : '/',
+                { replace: true }
+                );
             } else {
                 setIsLogin(true);
                 setPassword('');

@@ -4,13 +4,20 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
 
         // Restore user data when the app loads
     useEffect(() => {
-        const storedUser = localStorage.getItem("userInfo");
-
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
+        try{
+            const storedUser = localStorage.getItem("userInfo");      
+            if (storedUser) {
+                setUser(JSON.parse(storedUser));
+            }
+        } catch (error) {
+            console.error('Failed to restore session:', error);
+            sessionStorage.removeItem('user');
+        } finally {
+            setLoading(false);
         }
     }, []);
 
@@ -25,7 +32,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value = {{user, login, logout }}>
+        <AuthContext.Provider value = {{user, login, logout, loading }}>
             {children}
         </AuthContext.Provider>
     )
