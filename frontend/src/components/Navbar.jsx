@@ -33,7 +33,7 @@ function Navbar() {
           className="flex shrink-0 items-center gap-2"
         >
           <img
-            src="./favicon.png"
+            src="/favicon.png"
             alt="NexCart Logo"
             className="h-10 w-auto object-contain sm:h-11"
           />

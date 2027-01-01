@@ -5,7 +5,7 @@ function ProductCard({ product }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-900">
       {/* Product Image */}
       <Link
-        to={`/product/${product._id}`}
+        to={`/products/${product._id}`}
         className="relative block overflow-hidden bg-slate-100 dark:bg-gray-800"
       >
         <img
@@ -38,7 +38,7 @@ function ProductCard({ product }) {
 
         <div className="mt-auto pt-5">
           <Link
-            to={`/product/${product._id}`}
+            to={`/products/${product._id}`}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900"
           >
             View Details
